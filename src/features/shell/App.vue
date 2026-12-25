@@ -27,7 +27,7 @@ import { usePlayerStore, useUiStore } from '~/stores'
 const ui = useUiStore()
 const player = usePlayerStore()
 const { mode } = storeToRefs(ui)
-const { userInfo, ready, syncCookieAndUser } = useBiliCookie()
+const { userInfo, ready, loadUserInfo } = useBiliCookie()
 const playing = ref(false)
 const { root, coverSrc } = useCoverVisual(() => player.play?.cover)
 useVizMotion()
@@ -60,7 +60,7 @@ function onPlayingStorage(
 }
 
 onMounted(() => {
-  syncCookieAndUser()
+  loadUserInfo()
   const splash = document.getElementById('eno-splash')
   if (splash) {
     window.setTimeout(() => splash.remove(), Math.max(0, 2100 - performance.now()))
